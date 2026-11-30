@@ -1,6 +1,8 @@
 package api.EndPoints;
 import static io.restassured.RestAssured.*;
 
+import java.util.List;
+
 import api.PayLoad.User;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
@@ -44,5 +46,14 @@ public class Nac_UserEndPoinits {
 		  .delete(Nac_Routes.deleteUrl);
 		return response;
 		
+	}
+	public static Response createUsers(List<User> payload) {
+	      Response response=given()
+	      .contentType(ContentType.JSON)
+	      .accept(ContentType.JSON)
+	      .body(payload)
+	      .when()
+	       .post(Nac_Routes.postUrlforListUser);
+	     return response;
 	}
 }

@@ -1,6 +1,8 @@
 package api.Test;
 
 
+import java.util.List;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
@@ -9,6 +11,7 @@ import org.testng.annotations.Test;
 import com.github.javafaker.Faker;
 import api.EndPoints.Nac_UserEndPoinits;
 import api.PayLoad.User;
+import api.Utillities.CreateRandomUser;
 import io.restassured.response.Response;
 
 public class UserTests {
@@ -85,4 +88,18 @@ public class UserTests {
     	logger.info("----------------UserDeleted----------------------");
     }
 
+   @Test(priority = 5)
+   public void createUser()
+   {
+	   logger.info("------------------------create user with listArray----------");
+	  
+	     Response res = Nac_UserEndPoinits.createUsers(CreateRandomUser.createRandomUsers(5));
+	     res.then()
+	        .statusCode(200)
+	        .log().all();
+	
+	  logger.info("------------------------List of User Craeted---------------");
+	   
+	    		   
+   }
 }
