@@ -56,4 +56,22 @@ public class Nac_UserEndPoinits {
 	       .post(Nac_Routes.postUrlforListUser);
 	     return response;
 	}
+public static Response loginUser(String userName,String password) {
+		
+		Response response = given()
+		  .queryParam("username", userName)
+		  .queryParam("password", password)
+		  .when()
+		  .get(Nac_Routes.getLogin);
+		return response;
+	
+}
+public static Response logOutUser()
+{
+	     Response response = given()
+	      .log().all()
+	      .when()
+	       .get(Nac_Routes.getLogOut);
+	     return response;
+}
 }

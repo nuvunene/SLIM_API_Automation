@@ -26,8 +26,8 @@ public class ExtentReportManager implements ITestListener{
 		//String timeStamp=new SimpleDateFormat("yyyy.MM.dd.HH.mm.ss").format(new Date());
 		//repName="Test-Report-"+timeStamp+".html";
 		repName="Test-Report-"+".html";
-		sparkReporter=new ExtentSparkReporter(".\\Reports\\"+repName);
-		
+		String reportPath = System.getProperty("user.dir") + "/Reports/" + repName;
+		sparkReporter = new ExtentSparkReporter(reportPath);
 		sparkReporter.config().setDocumentTitle("NAC_LOAN_PROJECT");
 		sparkReporter.config().setReportName("Pet_store_Report");
 		sparkReporter.config().setTheme(Theme.DARK);
